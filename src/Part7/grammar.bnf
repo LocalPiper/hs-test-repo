@@ -1,0 +1,11 @@
+program  := command*
+command  := "Definition" ident [":" term] ":=" term "."
+          | "Check" term "."
+
+term     := "forall" ident ":" term "," term
+          | "fun" ident+ "=>" term
+          | arrow
+
+arrow    := app ("->" arrow)?
+app      := atom+
+atom     := number | "Prop" | "Type" | "(" term ")" | ident
